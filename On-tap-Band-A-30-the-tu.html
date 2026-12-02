@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>複習 · 30 個生詞</title>
+<style>
+:root{--g:#1F4A37;--g2:#173A2B;--c:#A3122E;--c2:#C2213F;--cream:#FBF4EA;--gold:#E2B24C;--ink:#1E2A22;--soft:#5A6A60}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--g);color:var(--cream);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",system-ui,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:12px 16px 20px;
+background-image:radial-gradient(circle at 8% 12%,rgba(226,178,76,.18) 0 3px,transparent 4px),radial-gradient(circle at 92% 30%,rgba(251,244,234,.15) 0 3px,transparent 4px),radial-gradient(circle at 15% 80%,rgba(251,244,234,.12) 0 2px,transparent 3px),radial-gradient(circle at 85% 88%,rgba(226,178,76,.18) 0 3px,transparent 4px)}
+.wrap{width:100%;max-width:560px;display:flex;flex-direction:column;flex:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+h1{font-size:22px;margin:0;letter-spacing:.04em}
+h1 small{display:block;font-size:12px;color:var(--gold);letter-spacing:.08em;font-weight:600}
+.count{background:var(--c);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+details{background:var(--g2);border:1px solid rgba(226,178,76,.4);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px;line-height:1.55}
+summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ▾"}
+details[open] summary::after{content:" ▴"}
+.nb{background:var(--cream);color:var(--ink);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:16px;background-image:repeating-linear-gradient(transparent 0 29px,#D9CBB8 29px 30px);line-height:30px}
+.nb b{color:var(--c)}
+.en{color:#C9DCCF;font-size:13px}
+.stage{perspective:1400px;flex:1;display:flex;min-height:430px}
+.card{position:relative;width:100%;flex:1;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;background:var(--cream);color:var(--ink);padding:18px 18px 16px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.3);border:4px solid var(--gold);overflow:auto}
+.front{align-items:center;justify-content:center;text-align:center}
+.back{transform:rotateY(180deg)}
+.num{position:absolute;top:12px;left:16px;font-weight:700;color:var(--c);font-size:15px}
+.done-tag{position:absolute;top:12px;right:16px;font-size:13px;font-weight:700;color:#fff;background:#2E7D4F;border-radius:999px;padding:3px 10px;display:none}
+.card.isdone .done-tag{display:block}
+.word{font-size:clamp(64px,20vw,104px);font-weight:700;line-height:1.1;color:var(--ink)}
+.py{font-size:26px;color:var(--c);margin-top:8px}
+.hint{margin-top:22px;font-size:13px;color:var(--soft)}
+.say{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;margin-top:16px;cursor:pointer;font-family:inherit}
+.say.sm{padding:4px 10px;font-size:13px;margin:0 0 0 6px;vertical-align:middle}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--c);margin:0 0 2px;text-transform:uppercase}
+.bw{font-size:30px;font-weight:700;margin:0}
+.bw span{font-size:16px;color:var(--c);font-weight:400;margin-left:8px}
+.mean{font-size:20px;margin:2px 0 12px}
+.ex{border-top:1px dashed #D9CBB8;padding-top:10px;margin-bottom:12px}
+.ex .zh{font-size:21px;margin:0}
+.ex .p{font-size:14px;color:var(--c);margin:2px 0 0}
+.ex .e{font-size:14px;color:var(--soft);margin:2px 0 0}
+.task{background:var(--g);color:var(--cream);border-radius:14px;padding:12px 14px;margin-top:auto}
+.gp{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;border-radius:8px;padding:2px 10px;font-size:15px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.chip{background:var(--cream);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:20px;font-weight:700;border-bottom:3px solid #D9CBB8}
+.task .e{font-size:14px;color:#C9DCCF;margin:0}
+.task .w{font-size:13px;color:var(--gold);margin:6px 0 0}
+nav{display:flex;gap:10px;margin-top:14px;align-items:stretch}
+nav button{font-family:inherit;border:0;border-radius:14px;font-size:17px;font-weight:700;padding:14px 0;cursor:pointer}
+.pv,.nx{flex:0 0 22%;background:var(--cream);color:var(--g)}
+.dn{flex:1;background:var(--c);color:#fff}
+.dn.on{background:#2E7D4F}
+button:disabled{opacity:.35}
+.end{display:none;background:var(--c);border-radius:16px;padding:14px 16px;margin-top:12px;font-size:16px;line-height:1.5;text-align:center}
+.end.show{display:block}
+</style></head><body><div class="wrap">
+<header><h1><small>僑生華語 · Band A</small>複習 · 30 個生詞</h1><div class="count" id="cnt">1 / 30</div></header>
+<div class="bar"><i id="bar"></i></div>
+<details><summary>筆記本怎麼寫？ How to write in your notebook</summary>
+<div>每個生詞寫兩行 · Two lines for each word:</div>
+<div class="nb">1. <b>車站</b> = station （chēzhàn）<br>&nbsp;&nbsp;&nbsp;&nbsp;媽媽在車站買票。</div>
+<div>第一行：生詞 ＝ 意思（不會念再寫拼音）<br><span class="en">Line 1: word = meaning (add pinyin only if you need it). You may write the meaning in your own language.</span></div>
+<div>第二行：把卡片後面的詞排成句子，寫整個句子。<br><span class="en">Line 2: put the words on the back of the card in order and write the whole sentence.</span></div>
+<div style="margin-top:6px">寫完 30 個 → 拍照筆記本 → 傳到 LINE 相簿。<br><span class="en">After 30 words: take a photo of your notebook and send it to the LINE album.</span></div>
+</details>
+<div class="stage"><div class="card" id="card">
+<div class="face front"><span class="num" id="fn"></span><span class="done-tag">✓ 寫好了</span>
+<div class="word" id="fw"></div><div class="py" id="fp"></div>
+<button class="say" id="fs" type="button">🔊 聽 Listen</button>
+<div class="hint">點卡片看後面 · Tap the card to flip</div></div>
+<div class="face back"><span class="done-tag">✓ 寫好了</span>
+<p class="lbl">生詞 Word</p><p class="bw" id="bw"></p><p class="mean" id="bm"></p>
+<div class="ex"><p class="lbl">例句 Example <button class="say sm" id="es" type="button">🔊</button></p><p class="zh" id="ez"></p><p class="p" id="ep"></p><p class="e" id="ee"></p></div>
+<div class="task"><span class="gp" id="tg"></span><div class="chips" id="tc"></div><p class="e" id="th"></p><p class="w">✍ 排好句子，寫在筆記本 · Put the words in order and write the sentence</p></div>
+</div></div></div>
+<nav><button class="pv" id="pv" type="button">◀</button><button class="dn" id="dn" type="button">我寫好了 Done</button><button class="nx" id="nx" type="button">▶</button></nav>
+<div class="end" id="end">🎄 寫完 30 個了嗎？請拍照筆記本，傳到 LINE 相簿！<br>Finished all 30? Take a photo of your notebook and send it to the LINE album!</div>
+</div>
+<script>
+const C=[{"w": "車站", "p": "chēzhàn", "m": "station", "ez": "我在車站等你。", "ep": "Wǒ zài chēzhàn děng nǐ.", "ee": "I'll wait for you at the station.", "g": "在 + 地方 + V", "pc": ["媽媽", "在", "買票", "車站"], "h": "Mom is buying a ticket at the station."}, {"w": "機場", "p": "jīchǎng", "m": "airport", "ez": "我明天要去機場。", "ep": "Wǒ míngtiān yào qù jīchǎng.", "ee": "I'm going to the airport tomorrow.", "g": "從…到…", "pc": ["坐捷運", "我", "到機場", "從學校"], "h": "I take the MRT from school to the airport."}, {"w": "腳踏車", "p": "jiǎotàchē", "m": "bicycle", "ez": "我每天騎腳踏車上學。", "ep": "Wǒ měitiān qí jiǎotàchē shàngxué.", "ee": "I ride my bike to school every day.", "g": "會 + V", "pc": ["嗎", "騎", "你", "腳踏車", "會"], "h": "Can you ride a bike?"}, {"w": "司機", "p": "sījī", "m": "driver", "ez": "公車司機開車很小心。", "ep": "Gōngchē sījī kāichē hěn xiǎoxīn.", "ee": "The bus driver drives carefully.", "g": "A 是 B", "pc": ["司機", "我爸爸", "是", "公車"], "h": "My dad is a bus driver."}, {"w": "馬路", "p": "mǎlù", "m": "road, street", "ez": "這條馬路車很多。", "ep": "Zhè tiáo mǎlù chē hěn duō.", "ee": "There are many cars on this road.", "g": "要 + V", "pc": ["小心", "過馬路的時候", "要"], "h": "Be careful when you cross the road."}, {"w": "十字路口", "p": "shízì lùkǒu", "m": "intersection", "ez": "前面有一個十字路口。", "ep": "Qiánmiàn yǒu yí ge shízì lùkǒu.", "ee": "There is an intersection ahead.", "g": "先…再…", "pc": ["再右轉", "到十字路口", "先"], "h": "First go to the intersection, then turn right."}, {"w": "風景", "p": "fēngjǐng", "m": "scenery", "ez": "這裡的風景很漂亮。", "ep": "Zhèlǐ de fēngjǐng hěn piàoliang.", "ee": "The scenery here is beautiful.", "g": "太…了", "pc": ["了", "美", "山上的風景", "太"], "h": "The mountain scenery is so beautiful!"}, {"w": "飯店", "p": "fàndiàn", "m": "hotel", "ez": "這家飯店很貴。", "ep": "Zhè jiā fàndiàn hěn guì.", "ee": "This hotel is expensive.", "g": "想 + V", "pc": ["住", "我", "那家飯店", "想"], "h": "I want to stay at that hotel."}, {"w": "夜市", "p": "yèshì", "m": "night market", "ez": "晚上我們去夜市吃東西。", "ep": "Wǎnshang wǒmen qù yèshì chī dōngxi.", "ee": "Tonight we go to the night market to eat.", "g": "V + 過", "pc": ["嗎", "去過", "六合夜市", "你"], "h": "Have you been to Liuhe Night Market?"}, {"w": "超商", "p": "chāoshāng", "m": "convenience store", "ez": "超商二十四小時都開。", "ep": "Chāoshāng èrshísì xiǎoshí dōu kāi.", "ee": "Convenience stores are open 24 hours.", "g": "可以 + V", "pc": ["在超商", "可以", "買票", "我們"], "h": "We can buy tickets at the convenience store."}, {"w": "超市", "p": "chāoshì", "m": "supermarket", "ez": "超市的水果很新鮮。", "ep": "Chāoshì de shuǐguǒ hěn xīnxiān.", "ee": "The fruit at the supermarket is fresh.", "g": "跟…一起", "pc": ["去超市", "跟媽媽", "我", "一起"], "h": "I go to the supermarket with my mom."}, {"w": "百貨公司", "p": "bǎihuò gōngsī", "m": "department store", "ez": "百貨公司的東西比較貴。", "ep": "Bǎihuò gōngsī de dōngxi bǐjiào guì.", "ee": "Things in department stores are more expensive.", "g": "A 還是 B？", "pc": ["還是", "你想去", "夜市", "百貨公司"], "h": "Do you want to go to the department store or the night market?"}, {"w": "信用卡", "p": "xìnyòngkǎ", "m": "credit card", "ez": "這裡可以用信用卡嗎？", "ep": "Zhèlǐ kěyǐ yòng xìnyòngkǎ ma?", "ee": "Can I use a credit card here?", "g": "還沒(有)", "pc": ["還", "信用卡", "我", "沒有"], "h": "I don't have a credit card yet."}, {"w": "外套", "p": "wàitào", "m": "jacket, coat", "ez": "今天很冷，要穿外套。", "ep": "Jīntiān hěn lěng, yào chuān wàitào.", "ee": "It's cold today. Wear a jacket.", "g": "量詞：一件", "pc": ["外套", "我", "一件", "買了"], "h": "I bought a jacket."}, {"w": "手錶", "p": "shǒubiǎo", "m": "watch", "ez": "這支手錶很好看。", "ep": "Zhè zhī shǒubiǎo hěn hǎokàn.", "ee": "This watch looks nice.", "g": "…的", "pc": ["我哥哥", "這支手錶", "的", "是"], "h": "This watch is my brother's."}, {"w": "鑰匙", "p": "yàoshi", "m": "key", "ez": "我的鑰匙在哪裡？", "ep": "Wǒ de yàoshi zài nǎlǐ?", "ee": "Where are my keys?", "g": "V + 了", "pc": ["我", "忘了", "鑰匙", "帶"], "h": "I forgot to bring my keys."}, {"w": "垃圾", "p": "lèsè", "m": "garbage, trash", "ez": "晚上八點倒垃圾。", "ep": "Wǎnshang bā diǎn dào lèsè.", "ee": "Take out the trash at 8 p.m.", "g": "不可以 + V", "pc": ["丟垃圾", "在這裡", "不可以"], "h": "Don't throw trash here."}, {"w": "洗衣機", "p": "xǐyījī", "m": "washing machine", "ez": "宿舍有洗衣機。", "ep": "Sùshè yǒu xǐyījī.", "ee": "The dorm has washing machines.", "g": "正在 + V", "pc": ["洗衣機", "正在", "我", "用"], "h": "I am using the washing machine."}, {"w": "雨傘", "p": "yǔsǎn", "m": "umbrella", "ez": "下雨了，你有雨傘嗎？", "ep": "Xià yǔ le, nǐ yǒu yǔsǎn ma?", "ee": "It's raining. Do you have an umbrella?", "g": "因為…所以…", "pc": ["我帶了雨傘", "因為下雨", "所以"], "h": "Because it rained, I brought an umbrella."}, {"w": "廁所", "p": "cèsuǒ", "m": "toilet, restroom", "ez": "請問，廁所在哪裡？", "ep": "Qǐngwèn, cèsuǒ zài nǎlǐ?", "ee": "Excuse me, where is the restroom?", "g": "地方 + 有 + N", "pc": ["廁所", "嗎", "一樓", "有"], "h": "Is there a restroom on the first floor?"}, {"w": "鄰居", "p": "línjū", "m": "neighbor", "ez": "我的鄰居是臺灣人。", "ep": "Wǒ de línjū shì Táiwān rén.", "ee": "My neighbor is Taiwanese.", "g": "很 + Adj", "pc": ["客氣", "我的鄰居", "很"], "h": "My neighbor is very polite."}, {"w": "出門", "p": "chūmén", "m": "to go out, leave home", "ez": "你幾點出門？", "ep": "Nǐ jǐ diǎn chūmén?", "ee": "What time do you leave home?", "g": "已經…了", "pc": ["了", "他", "出門", "已經"], "h": "He has already left home."}, {"w": "鬧鐘", "p": "nàozhōng", "m": "alarm clock", "ez": "我的鬧鐘六點響。", "ep": "Wǒ de nàozhōng liù diǎn xiǎng.", "ee": "My alarm rings at six.", "g": "快要…了", "pc": ["響", "鬧鐘", "了", "快要"], "h": "The alarm is about to ring."}, {"w": "涼快", "p": "liángkuai", "m": "cool (weather)", "ez": "今天晚上很涼快。", "ep": "Jīntiān wǎnshang hěn liángkuai.", "ee": "It's cool tonight.", "g": "A 比 B + Adj", "pc": ["涼快", "晚上", "白天", "比"], "h": "The night is cooler than the day."}, {"w": "圖書館", "p": "túshūguǎn", "m": "library", "ez": "我常常在圖書館看書。", "ep": "Wǒ chángcháng zài túshūguǎn kàn shū.", "ee": "I often read in the library.", "g": "一邊…一邊…", "pc": ["一邊聽音樂", "他在圖書館", "一邊看書"], "h": "In the library, he reads while listening to music."}, {"w": "課本", "p": "kèběn", "m": "textbook", "ez": "請打開課本第十頁。", "ep": "Qǐng dǎkāi kèběn dì shí yè.", "ee": "Please open your textbook to page 10.", "g": "雖然…可是…", "pc": ["可是很有用", "這本課本", "雖然很貴"], "h": "This textbook is expensive, but it is very useful."}, {"w": "考", "p": "kǎo", "m": "to take a test", "ez": "明天要考中文。", "ep": "Míngtiān yào kǎo Zhōngwén.", "ee": "There is a Chinese test tomorrow.", "g": "V + 得 + Adj", "pc": ["很好", "他", "考得"], "h": "He did well on the test."}, {"w": "用功", "p": "yònggōng", "m": "hardworking (in study)", "ez": "他是一個很用功的學生。", "ep": "Tā shì yí ge hěn yònggōng de xuéshēng.", "ee": "He is a hardworking student.", "g": "都", "pc": ["很用功", "都", "我們班的同學"], "h": "All of my classmates are hardworking."}, {"w": "放假", "p": "fàngjià", "m": "to have a holiday", "ez": "下個星期放假。", "ep": "Xià ge xīngqí fàngjià.", "ee": "Next week is a holiday.", "g": "…呢？", "pc": ["你呢？", "我回家", "放假的時候"], "h": "On holidays I go home. What about you?"}, {"w": "打工", "p": "dǎgōng", "m": "to work part-time", "ez": "很多學生下課以後去打工。", "ep": "Hěn duō xuéshēng xiàkè yǐhòu qù dǎgōng.", "ee": "Many students work part-time after class.", "g": "每…都…", "pc": ["都", "我", "在餐廳打工", "每個週末"], "h": "I work part-time at a restaurant every weekend."}];
+const K='fuxi-bandA-01';let st={i:0,done:[]};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&Array.isArray(s.done))st=s}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+const $=id=>document.getElementById(id);
+const card=$('card');
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>/zh/i.test(x.lang))||null}catch(e){}}
+const canSay='speechSynthesis' in window;
+if(canSay){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else{$('fs').style.display='none';$('es').style.display='none'}
+function say(t,ev){ev&&ev.stopPropagation();if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function show(){
+ const c=C[st.i],n=st.i+1;
+ card.classList.remove('flip');
+ $('fn').textContent=n+' / 30';$('fw').textContent=c.w;$('fp').textContent=c.p;
+ $('bw').innerHTML=c.w+'<span>'+c.p+'</span>';$('bm').textContent=c.m;
+ $('ez').textContent=c.ez;$('ep').textContent=c.ep;$('ee').textContent=c.ee;
+ $('tg').textContent='語法 '+c.g;$('th').textContent='💡 '+c.h;
+ $('tc').innerHTML=c.pc.map(x=>'<span class="chip">'+x+'</span>').join('');
+ const d=st.done.includes(n);card.classList.toggle('isdone',d);
+ $('dn').classList.toggle('on',d);$('dn').textContent=d?'✓ 寫好了 Done':'我寫好了 Done';
+ $('pv').disabled=st.i===0;$('nx').disabled=st.i===29;
+ $('cnt').textContent=n+' / 30';
+ $('bar').style.width=(st.done.length/30*100)+'%';
+ $('end').classList.toggle('show',st.i===29||st.done.length===30);
+ save();
+}
+card.addEventListener('click',()=>card.classList.toggle('flip'));
+$('fs').addEventListener('click',e=>say(C[st.i].w,e));
+$('es').addEventListener('click',e=>say(C[st.i].ez,e));
+$('pv').addEventListener('click',()=>{if(st.i>0){st.i--;show()}});
+$('nx').addEventListener('click',()=>{if(st.i<29){st.i++;show()}});
+$('dn').addEventListener('click',()=>{const n=st.i+1;const k=st.done.indexOf(n);if(k<0){st.done.push(n);if(st.i<29){st.i++}}else st.done.splice(k,1);show()});
+let x0=null;card.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+card.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60){e.preventDefault();if(dx<0&&st.i<29)st.i++;else if(dx>0&&st.i>0)st.i--;show()}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&st.i<29){st.i++;show()}else if(e.key==='ArrowLeft'&&st.i>0){st.i--;show()}else if(e.key===' '){e.preventDefault();card.classList.toggle('flip')}});
+show();
+</script></body></html>
